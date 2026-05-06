@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: #fafaf8;
+  --color-foreground: #111111;
+
+  --color-primary: #0d1b2a;
+  --color-secondary: #4a5568;
+  --color-accent: #94a3b8;
+
+  --color-village-green: #2d6a4f;
+  --color-village-green-light: #52b788;
+  --color-village-sand: #fefae0;
+  --color-village-earth: #b5451b;
+  --color-village-earth-light: #e07a5f;
+  --color-village-gold: #d4a853;
+  --color-village-cream: #fdf6e3;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif font-semibold tracking-tight;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .glass-dark {
+    background: rgba(13, 27, 42, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-label {
+    @apply text-xs font-bold tracking-[0.25em] uppercase text-village-earth;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-primary text-white px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:bg-village-earth hover:scale-[1.03] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 text-white border border-white/30 px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:bg-white/10 hover:border-white/60;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-black/5 shadow-sm hover:shadow-xl hover:shadow-black/5 transition-all duration-500;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+
+  .input-field {
+    @apply w-full px-5 py-4 rounded-xl bg-[#f4f4f2] border border-transparent focus:border-primary/30 focus:ring-2 focus:ring-primary/10 outline-none transition-all duration-200 text-foreground placeholder:text-accent text-sm;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #b5451b, #d4a853);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(
+      160deg,
+      rgba(13, 27, 42, 0.85) 0%,
+      rgba(45, 106, 79, 0.6) 50%,
+      rgba(13, 27, 42, 0.9) 100%
+    );
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
 }
